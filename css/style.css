@@ -277,4 +277,536 @@ html.zis-screenshot .reveal {
   }
 }
 
-/* ===== NEXT-PHASE-MARKER (replaced/extended per build phase) ===== */
+/* ===== 05. HEADER / ANNOUNCEMENT / MOBILE MENU ===== */
+.zis-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 3000;
+  background: var(--cocoa);
+  color: var(--shea);
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: top 0.25s ease;
+}
+
+.zis-skip-link:focus {
+  top: 1rem;
+  color: var(--shea);
+}
+
+.zis-announce {
+  background: var(--cocoa);
+  color: var(--shea);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.zis-announce p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Glassy sticky header: transparent-ish at top, blurred cream after scroll (.is-scrolled via JS) */
+.zis-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: rgba(247, 239, 228, 0.72);
+  transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
+  border-bottom: 1px solid transparent;
+}
+
+.zis-header.is-scrolled {
+  background: rgba(247, 239, 228, 0.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px -18px rgba(58, 35, 24, 0.35);
+}
+
+.zis-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+}
+
+.zis-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex: none;
+}
+
+.zis-logo-mark {
+  width: 42px;
+  height: 42px;
+}
+
+.zis-logo-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  color: var(--cocoa);
+  line-height: 1;
+}
+
+.zis-logo-text em {
+  color: var(--hibiscus);
+  font-style: italic;
+}
+
+.zis-nav-list {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.zis-nav-link {
+  position: relative;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 0.5rem 0.1rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zis-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--honey);
+  transition: right var(--transition);
+}
+
+.zis-nav-link:hover::after,
+.zis-nav-link.is-active::after {
+  right: 0;
+}
+
+.zis-nav-link.is-active {
+  color: var(--hibiscus);
+}
+
+.zis-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+}
+
+.zis-icon-btn {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cocoa);
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.zis-icon-btn:hover {
+  background: var(--shea-deep);
+  transform: translateY(-1px);
+}
+
+.zis-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--hibiscus);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--shea);
+}
+
+.zis-badge.is-bounce {
+  animation: zis-badge-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes zis-badge-bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}
+
+/* Hamburger: three CSS lines that morph into an X when menu is open */
+.zis-burger {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--cream-card);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+}
+
+.zis-burger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--cocoa);
+  transition: transform var(--transition), opacity 0.25s ease;
+}
+
+body.zis-menu-open .zis-burger span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+body.zis-menu-open .zis-burger span:nth-child(2) {
+  opacity: 0;
+}
+
+body.zis-menu-open .zis-burger span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* Full-screen cream mobile menu (hidden by translateY until .zis-menu-open) */
+.zis-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: linear-gradient(160deg, var(--shea) 55%, var(--shea-deep));
+  padding: 7.5rem 2rem 2rem;
+  transform: translateY(-102%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  visibility: hidden;
+}
+
+body.zis-menu-open .zis-mobile-menu {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.zis-mobile-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.zis-mobile-list li {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease calc(var(--i) * 70ms + 120ms), transform 0.5s ease calc(var(--i) * 70ms + 120ms);
+}
+
+body.zis-menu-open .zis-mobile-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.zis-mobile-list a {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  padding: 0.15rem 0;
+  min-height: 44px;
+}
+
+.zis-mobile-list a:hover {
+  color: var(--hibiscus);
+  font-style: italic;
+}
+
+.zis-mobile-note {
+  margin-top: 2.5rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+/* ===== 06. HERO ===== */
+.zis-hero {
+  overflow: hidden;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 5vw, 4rem);
+  background:
+    radial-gradient(closest-side at 88% 12%, rgba(217, 164, 65, 0.22), transparent 70%),
+    radial-gradient(closest-side at 5% 90%, rgba(178, 58, 72, 0.10), transparent 70%),
+    var(--shea);
+}
+
+.zis-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.zis-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-weight: 600;
+  margin: 1rem 0 1.1rem;
+  max-width: 11ch;
+}
+
+.zis-hero h1 em {
+  font-style: italic;
+}
+
+.zis-hero-lede {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+.zis-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-block: 1.8rem 1.4rem;
+}
+
+.zis-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.85rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.zis-stars {
+  color: var(--honey);
+  letter-spacing: 0.12em;
+  font-size: 1.05rem;
+}
+
+.zis-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clay);
+  flex: none;
+}
+
+.zis-hero-visual {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* Morphing organic blob behind the hero products (multi-value border-radius) */
+.zis-hero-blob {
+  position: absolute;
+  inset: 2% 0 0 0;
+  background: linear-gradient(150deg, #F3D9B8, var(--shea-deep) 60%, #EFD2C3);
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  animation: zis-blob-morph 14s ease-in-out infinite alternate;
+}
+
+@keyframes zis-blob-morph {
+  0% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 45% 55% 48% 52% / 58% 42% 60% 40%; transform: rotate(3deg) scale(1.03); }
+  100% { border-radius: 52% 48% 62% 38% / 44% 56% 44% 56%; transform: rotate(-2deg) scale(0.99); }
+}
+
+.zis-hero-img {
+  position: relative;
+  width: 100%;
+}
+
+/* CSS-only honey-drop decorations */
+.zis-honey-drop {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--honey);
+  border-radius: 0 60% 60% 60%;
+  transform: rotate(45deg);
+  box-shadow: inset -3px -3px 6px rgba(58, 35, 24, 0.25);
+  z-index: 2;
+}
+
+.zis-drop-a {
+  top: 8%;
+  left: 6%;
+  animation: zis-drop-float 5s ease-in-out infinite;
+}
+
+.zis-drop-b {
+  bottom: 12%;
+  right: 4%;
+  width: 15px;
+  height: 15px;
+  background: var(--hibiscus);
+  animation: zis-drop-float 6s ease-in-out infinite reverse;
+}
+
+@keyframes zis-drop-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+/* Rotating circular text badge (SVG textPath + CSS spin) */
+.zis-spin-badge {
+  position: absolute;
+  top: -8px;
+  right: 2%;
+  width: clamp(96px, 20vw, 132px);
+  aspect-ratio: 1;
+  background: var(--cocoa);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-soft);
+  z-index: 3;
+}
+
+.zis-spin-badge svg {
+  width: 88%;
+  height: 88%;
+  animation: zis-spin 16s linear infinite;
+}
+
+.zis-spin-badge text {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  fill: var(--shea);
+}
+
+.zis-spin-centre {
+  position: absolute;
+  color: var(--honey);
+  font-size: 1.4rem;
+}
+
+@keyframes zis-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 07. MARQUEE BAND ===== */
+.zis-marquee {
+  background: var(--hibiscus);
+  color: #fff;
+  overflow: hidden;
+  padding-block: 0.85rem;
+  border-block: 3px solid var(--cocoa);
+}
+
+.zis-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zis-marquee-scroll 28s linear infinite;
+}
+
+.zis-marquee:hover .zis-marquee-track {
+  animation-play-state: paused;
+}
+
+.zis-marquee-track span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  white-space: nowrap;
+  padding-right: 0.5rem;
+}
+
+@keyframes zis-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== 99. RESPONSIVE — consolidated media-query block (grows per phase) ===== */
+/* max-width: 1024px (tablets / small laptops) — hero stacks a little earlier, nav tightens */
+@media (max-width: 1024px) {
+  .zis-nav-list {
+    gap: 1.1rem;
+  }
+}
+
+/* max-width: 768px (phones / small tablets) — hamburger menu, stacked hero */
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  .zis-nav {
+    display: none;
+  }
+
+  .zis-burger {
+    display: inline-flex;
+  }
+
+  .zis-hero-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .zis-hero h1 {
+    max-width: 14ch;
+  }
+
+  body.zis-menu-open {
+    overflow: hidden;
+  }
+}
+
+/* max-width: 480px (small phones) */
+@media (max-width: 480px) {
+  .zis-wrap {
+    width: calc(100% - 2rem);
+  }
+
+  .zis-hero-ctas .zis-btn {
+    width: 100%;
+  }
+
+  .zis-logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* min-width: 1440px (large screens) — wider container, bigger type */
+@media (min-width: 1440px) {
+  :root {
+    --container: 1360px;
+  }
+
+  .zis-hero h1 {
+    font-size: 7.5rem;
+  }
+}
