@@ -1,0 +1,280 @@
+/*
+ * ============================================================================
+ * Zi’s Glow — css/style.css
+ * ----------------------------------------------------------------------------
+ * THE SPLIT (why Bootstrap is here, and what it does NOT do):
+ *   • Hand-written CSS in THIS file owns the layout: header, hero, product
+ *     grid, ingredients grid, sections, footer — Grid, Flexbox, custom
+ *     properties and my own media queries at the bottom of this file.
+ *   • Bootstrap 5.3 (jsDelivr CDN, loaded BEFORE this file in index.html so
+ *     these rules win) is used only for interactive components — offcanvas
+ *     bag, modals (quick view / search), toasts, accordion, carousel,
+ *     tooltips — plus a few utilities. Bootstrap never replaces the
+ *     hand-built layout or media queries; the mobile menu is hand-built too.
+ * File / class naming uses "zis-glow"; visible copy uses: Zi’s Glow.
+ * ============================================================================
+ */
+
+/* ===== 01. DESIGN TOKENS (:root custom properties) ===== */
+:root {
+  --shea: #F7EFE4;
+  --shea-deep: #EFE2D0;
+  --cocoa: #3A2318;
+  --honey: #D9A441;
+  --hibiscus: #B23A48;
+  --hibiscus-dark: #8E2B38;
+  --clay: #C97B5A;
+  --moringa: #7F8F6A;
+  --moringa-deep: #4F6242;
+  --ink-soft: #6E5A4C;
+  --cream-card: #FFFDF8;
+  --line: rgba(58, 35, 24, 0.14);
+  --shadow-soft: 0 18px 40px -18px rgba(58, 35, 24, 0.28);
+  --shadow-lift: 0 28px 50px -20px rgba(58, 35, 24, 0.35);
+  --radius-arch: 999px 999px 24px 24px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --container: 1240px;
+  --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== 02. BASE / RESET ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  margin: 0;
+  background: var(--shea);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* Paper grain: fixed SVG feTurbulence noise overlay at low opacity.
+   pointer-events:none so it never blocks clicks; sits above bg, below UI text feel. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  margin-top: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Visible keyboard focus everywhere (honey ring, AA on cream) */
+:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--honey);
+  color: var(--cocoa);
+}
+
+/* ===== 03. UTILITIES / WRAPPER ===== */
+.zis-wrap {
+  width: min(100% - 3rem, var(--container));
+  margin-inline: auto;
+}
+
+.zis-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hibiscus);
+}
+
+.zis-eyebrow::before {
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--honey);
+  border-radius: 2px;
+}
+
+.zis-section-title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.zis-section-title em {
+  font-style: italic;
+  color: var(--hibiscus);
+}
+
+.zis-section-lede {
+  color: var(--ink-soft);
+  max-width: 42rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+/* Gradient-text accent (background-clip) */
+.zis-gradient-text {
+  background: linear-gradient(95deg, var(--hibiscus) 10%, var(--honey) 55%, var(--clay) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Outline-text accent (-webkit-text-stroke) */
+.zis-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--cocoa);
+}
+
+/* Buttons (hand-built; Bootstrap's are not used for CTAs) — min 44px tap target */
+.zis-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.zis-btn:active {
+  transform: scale(0.97);
+}
+
+.zis-btn-primary {
+  background: var(--hibiscus);
+  color: #fff;
+  box-shadow: 0 12px 24px -10px rgba(178, 58, 72, 0.65);
+}
+
+.zis-btn-primary:hover,
+.zis-btn-primary:focus-visible {
+  background: var(--hibiscus-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.zis-btn-outline {
+  background: transparent;
+  border-color: var(--cocoa);
+  color: var(--cocoa);
+}
+
+.zis-btn-outline:hover,
+.zis-btn-outline:focus-visible {
+  background: var(--cocoa);
+  color: var(--shea);
+  transform: translateY(-2px);
+}
+
+.zis-btn-small {
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.92rem;
+}
+
+/* Scroll reveal: fade-up, staggered by --i custom property delay.
+   .is-visible is added by IntersectionObserver in main.js. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease calc(var(--i, 0) * 90ms), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Screenshot mode (?screenshot=1): force reveals visible for headless shots */
+html.zis-screenshot .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Progressively enhance reveals with scroll-driven animation where supported */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: zis-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@keyframes zis-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== 04. REDUCED MOTION (global kill-switch) ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== NEXT-PHASE-MARKER (replaced/extended per build phase) ===== */

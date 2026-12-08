@@ -1,0 +1,6 @@
+# Zi’s Glow — ignore local / OS noise (screenshots ARE committed for the brief)
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+*.log
