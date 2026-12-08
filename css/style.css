@@ -748,11 +748,714 @@ body.zis-menu-open .zis-mobile-list li {
   to { transform: translateX(-50%); }
 }
 
+/* ===== 08. SHOP / PRODUCT GRID / CARDS ===== */
+.zis-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.zis-shop {
+  background: var(--shea-deep);
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.zis-shop-head {
+  max-width: 46rem;
+}
+
+.zis-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-block: 1.8rem 2.2rem;
+}
+
+.zis-filter-tab {
+  min-height: 44px;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  border: 2px solid var(--cocoa);
+  background: transparent;
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.zis-filter-tab:hover {
+  transform: translateY(-2px);
+  background: rgba(58, 35, 24, 0.08);
+}
+
+.zis-filter-tab.is-active {
+  background: var(--cocoa);
+  color: var(--shea);
+}
+
+/* Hand-written product grid (brief formula) + explicit column media queries below */
+.zis-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.zis-card {
+  background: var(--cream-card);
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.zis-card:hover,
+.zis-card:focus-within {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Filtering animation: card fades/scales out, then is display:none (.is-filtered-out) */
+.zis-card.is-leaving {
+  opacity: 0;
+  transform: scale(0.94) translateY(10px);
+}
+
+.zis-card.is-filtered-out {
+  display: none;
+}
+
+/* Arched image frame: tall arch, soft per-product tint via --tint */
+.zis-card-media {
+  position: relative;
+  margin: 1rem 1rem 0;
+  border-radius: 999px 999px 24px 24px;
+  background: var(--tint, var(--shea-deep));
+  overflow: hidden;
+  aspect-ratio: 4 / 4.4;
+}
+
+.zis-card-media-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  padding: 1.4rem 1.2rem 2.6rem;
+  cursor: pointer;
+}
+
+.zis-card-media-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover choreography: illustration tilts + rises, ingredients strip slides up */
+.zis-card:hover .zis-card-media-btn img,
+.zis-card:focus-within .zis-card-media-btn img {
+  transform: rotate(-3deg) translateY(-10px) scale(1.05);
+}
+
+.zis-card-ingredients {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(58, 35, 24, 0.92);
+  color: var(--shea);
+  padding: 0.7rem 1rem 0.8rem;
+  transform: translateY(103%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zis-card:hover .zis-card-ingredients,
+.zis-card:focus-within .zis-card-ingredients {
+  transform: translateY(0);
+}
+
+.zis-card-ingredients span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--honey);
+}
+
+.zis-card-ingredients ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.zis-card-ingredients li {
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid rgba(247, 239, 228, 0.45);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+
+.zis-card-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
+  color: var(--cocoa);
+}
+
+.zis-tag-honey {
+  background: var(--honey);
+}
+
+.zis-tag-moringa {
+  background: var(--moringa);
+  color: #fff;
+}
+
+.zis-tag-hibiscus {
+  background: var(--hibiscus);
+  color: #fff;
+}
+
+.zis-wishlist-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--cocoa);
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(58, 35, 24, 0.35);
+  transition: transform var(--transition), color var(--transition);
+}
+
+.zis-wishlist-btn:hover {
+  transform: scale(1.1);
+}
+
+.zis-wishlist-btn.is-active {
+  color: var(--hibiscus);
+}
+
+.zis-wishlist-btn.is-active .bi::before {
+  content: "\F415";
+}
+
+.zis-card-body {
+  padding: 1.15rem 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.zis-card-cat {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.zis-card-body h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-weight: 600;
+}
+
+.zis-card-title {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zis-card-title:hover {
+  color: var(--hibiscus);
+  font-style: italic;
+}
+
+.zis-card-rating {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.zis-card-rating span[aria-hidden="true"] {
+  color: var(--honey);
+  letter-spacing: 0.1em;
+}
+
+.zis-card-desc {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  flex: 1;
+}
+
+.zis-card-price {
+  margin: 0.4rem 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.zis-card-oldprice {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  margin-left: 0.5rem;
+}
+
+.zis-add-btn {
+  align-self: flex-start;
+}
+
+.zis-add-btn.is-added {
+  background: var(--moringa-deep);
+}
+
+.zis-shop-note {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* ===== 09. MODALS / BAG OFFCANVAS / TOASTS (Bootstrap components, Zi’s Glow skin) ===== */
+.zis-modal-card {
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--shea);
+  box-shadow: var(--shadow-lift);
+}
+
+.zis-modal-head {
+  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+}
+
+.zis-modal-title,
+.zis-bag-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+}
+
+.zis-search-input {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--cream-card);
+  padding: 0.8rem 1.4rem;
+  font: inherit;
+}
+
+.zis-search-input:focus {
+  border-color: var(--honey);
+  outline: 3px solid rgba(217, 164, 65, 0.45);
+  outline-offset: 2px;
+}
+
+.zis-field-label {
+  display: block;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.zis-search-results {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.zis-search-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 64px;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--cream-card);
+  border-radius: 18px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.zis-search-item:hover {
+  border-color: var(--honey);
+}
+
+.zis-search-item img {
+  width: 44px;
+  height: 52px;
+  object-fit: contain;
+  flex: none;
+}
+
+.zis-search-item strong {
+  display: block;
+  font-family: var(--font-display);
+}
+
+.zis-search-item small {
+  color: var(--ink-soft);
+}
+
+.zis-search-item .zis-search-price {
+  margin-left: auto;
+  font-weight: 800;
+  color: var(--hibiscus);
+  white-space: nowrap;
+}
+
+.zis-qv-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+.zis-qv-media {
+  border-radius: 999px 999px 24px 24px;
+  background: var(--shea-deep);
+  padding: 1.5rem;
+  align-self: start;
+}
+
+.zis-qv-media img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.zis-qv-title {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.zis-qv-price {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--hibiscus);
+  margin: 0.6rem 0 1rem;
+}
+
+.zis-qv-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.1rem;
+}
+
+.zis-qv-fieldset legend {
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* Size pills: real radio inputs, styled labels (keyboard-focusable) */
+.zis-size-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.zis-size-pills input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.zis-size-pills label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--cream-card);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.zis-size-pills input:checked + label {
+  background: var(--cocoa);
+  color: var(--shea);
+  border-color: var(--cocoa);
+}
+
+.zis-size-pills input:focus-visible + label {
+  outline: 3px solid var(--honey);
+  outline-offset: 3px;
+}
+
+.zis-qv-buyrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.zis-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--cocoa);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.zis-qty-stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 1.3rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--cocoa);
+}
+
+.zis-qty-stepper output {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.zis-qv-sub {
+  font-size: 1.1rem;
+  margin-block: 1.1rem 0.45rem;
+}
+
+.zis-qv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.zis-qv-badges li {
+  background: var(--shea-deep);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.zis-bag {
+  background: var(--shea);
+  width: min(430px, 92vw) !important;
+}
+
+.zis-bag-head {
+  border-bottom: 1px solid var(--line);
+}
+
+.zis-bag-empty {
+  text-align: center;
+  padding-block: 3rem 1rem;
+}
+
+.zis-bag-empty-icon {
+  font-size: 3rem;
+  color: var(--honey);
+  margin-bottom: 0.5rem;
+}
+
+.zis-bag-list {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.zis-bag-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.7rem;
+}
+
+.zis-bag-thumb {
+  width: 64px;
+  height: 72px;
+  object-fit: contain;
+  background: var(--shea-deep);
+  border-radius: 999px 999px 12px 12px;
+  padding: 0.4rem;
+}
+
+.zis-bag-item strong {
+  font-family: var(--font-display);
+  display: block;
+  line-height: 1.2;
+}
+
+.zis-bag-item small {
+  color: var(--ink-soft);
+}
+
+.zis-bag-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+.zis-bag-controls button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--cocoa);
+  background: transparent;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--cocoa);
+}
+
+.zis-bag-controls output {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 800;
+}
+
+.zis-bag-remove {
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--hibiscus) !important;
+  width: auto !important;
+  font-size: 1.1rem;
+}
+
+.zis-bag-lineprice {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.zis-delivery-progress {
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.zis-delivery-progress p {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.zis-progress {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--shea-deep);
+}
+
+.zis-progress-bar {
+  background: linear-gradient(90deg, var(--honey), var(--hibiscus));
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zis-bag-subtotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.zis-bag-note {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.zis-bag-checkout {
+  width: 100%;
+  margin-top: 0.8rem;
+}
+
+.zis-toast-stack {
+  z-index: 3000;
+}
+
+.zis-toast-card {
+  background: var(--cocoa);
+  color: var(--shea);
+  border: 0;
+  border-radius: 18px;
+  box-shadow: var(--shadow-lift);
+}
+
+.zis-toast-card .btn-close {
+  filter: invert(1);
+}
+
 /* ===== 99. RESPONSIVE — consolidated media-query block (grows per phase) ===== */
 /* max-width: 1024px (tablets / small laptops) — hero stacks a little earlier, nav tightens */
 @media (max-width: 1024px) {
   .zis-nav-list {
     gap: 1.1rem;
+  }
+
+  /* Tablets / small laptops: product grid in 3 columns */
+  .zis-product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .zis-qv-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -782,6 +1485,11 @@ body.zis-menu-open .zis-mobile-list li {
   body.zis-menu-open {
     overflow: hidden;
   }
+
+  /* Phones / small tablets: product grid in 2 columns */
+  .zis-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* max-width: 480px (small phones) */
@@ -798,6 +1506,15 @@ body.zis-menu-open .zis-mobile-list li {
     width: 34px;
     height: 34px;
   }
+
+  /* Small phones: product grid in 1 column */
+  .zis-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zis-card-media {
+    aspect-ratio: 4 / 3.6;
+  }
 }
 
 /* min-width: 1440px (large screens) — wider container, bigger type */
@@ -808,5 +1525,10 @@ body.zis-menu-open .zis-mobile-list li {
 
   .zis-hero h1 {
     font-size: 7.5rem;
+  }
+
+  /* Large screens: product grid in 4 columns */
+  .zis-product-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

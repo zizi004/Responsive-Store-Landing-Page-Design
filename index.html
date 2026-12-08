@@ -132,9 +132,198 @@
       </div>
     </div>
 
+    <!-- ===== 05.4 PRODUCT SECTION — Shop the Glow ===== -->
+    <section class="zis-shop" id="shop" aria-labelledby="zis-shop-title">
+      <div class="zis-wrap">
+        <div class="zis-shop-head reveal">
+          <p class="zis-eyebrow">Small-batch · Made in Lagos</p>
+          <h2 class="zis-section-title" id="zis-shop-title">Shop the <em>Glow</em></h2>
+          <p class="zis-section-lede">Eight little rituals, bottled with love. Filter by what your skin is asking for today.</p>
+        </div>
+        <!-- Filter tabs: animate + update aria-selected via JS -->
+        <div class="zis-filter-tabs reveal" role="tablist" aria-label="Filter products by category">
+          <button class="zis-filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="All">All</button>
+          <button class="zis-filter-tab" type="button" role="tab" aria-selected="false" data-filter="Cleanse">Cleanse</button>
+          <button class="zis-filter-tab" type="button" role="tab" aria-selected="false" data-filter="Treat">Treat</button>
+          <button class="zis-filter-tab" type="button" role="tab" aria-selected="false" data-filter="Moisturise">Moisturise</button>
+          <button class="zis-filter-tab" type="button" role="tab" aria-selected="false" data-filter="Body">Body</button>
+          <button class="zis-filter-tab" type="button" role="tab" aria-selected="false" data-filter="Lips">Lips</button>
+        </div>
+        <p class="zis-visually-hidden" id="zis-filter-status" aria-live="polite"></p>
+        <!-- Product grid. FIRST 4 CARDS ARE STATIC HTML (per brief); JS enhances
+             them (wishlist/filter/quick-view) and appends products 5–8. -->
+        <div class="zis-product-grid" id="zis-product-grid">
+          <!-- Card 1 of 8 (static): Shea Cloud Body Butter -->
+          <article class="zis-card reveal" style="--i:0" data-id="shea-cloud-body-butter" data-category="Body">
+            <div class="zis-card-media" style="--tint:#F6E7CB">
+              <span class="zis-card-tag zis-tag-honey">Bestseller</span>
+              <button class="zis-wishlist-btn" type="button" data-wishlist="shea-cloud-body-butter" aria-pressed="false" aria-label="Add Shea Cloud Body Butter to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              <button class="zis-card-media-btn" type="button" data-quickview="shea-cloud-body-butter" aria-label="Quick view Shea Cloud Body Butter">
+                <img src="images/products/shea-cloud-body-butter.svg" alt="Illustrated squat jar of Zi’s Glow Shea Cloud Body Butter with a clay lid and ivory label" width="400" height="480" loading="lazy">
+              </button>
+              <div class="zis-card-ingredients" aria-hidden="true"><span>Key ingredients</span><ul><li>Shea Butter</li><li>Baobab Oil</li><li>Cocoa Butter</li></ul></div>
+            </div>
+            <div class="zis-card-body">
+              <p class="zis-card-cat">Body</p>
+              <h3><button class="zis-card-title" type="button" data-quickview="shea-cloud-body-butter">Shea Cloud Body Butter</button></h3>
+              <p class="zis-card-rating" role="img" aria-label="Rated 4.9 out of 5 from 842 reviews"><span aria-hidden="true">★★★★★</span> 4.9 (842)</p>
+              <p class="zis-card-desc">Whipped, cloud-soft moisture from Northern Nigerian shea — melts in, never greasy.</p>
+              <p class="zis-card-price">₦12,500</p>
+              <button class="zis-btn zis-btn-primary zis-btn-small zis-add-btn" type="button" data-add="shea-cloud-body-butter">Shop Now</button>
+            </div>
+          </article>
+          <!-- Card 2 of 8 (static): Ose Dudu Black Soap Bar -->
+          <article class="zis-card reveal" style="--i:1" data-id="ose-dudu-black-soap-bar" data-category="Cleanse">
+            <div class="zis-card-media" style="--tint:#EDE3D4">
+              <button class="zis-wishlist-btn" type="button" data-wishlist="ose-dudu-black-soap-bar" aria-pressed="false" aria-label="Add Ose Dudu Black Soap Bar to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              <button class="zis-card-media-btn" type="button" data-quickview="ose-dudu-black-soap-bar" aria-label="Quick view Ose Dudu Black Soap Bar">
+                <img src="images/products/ose-dudu-black-soap-bar.svg" alt="Illustrated wrapped bar of Zi’s Glow Ose Dudu African black soap in charcoal with a cream band" width="400" height="480" loading="lazy">
+              </button>
+              <div class="zis-card-ingredients" aria-hidden="true"><span>Key ingredients</span><ul><li>African Black Soap</li><li>Plantain Ash</li><li>Shea Butter</li></ul></div>
+            </div>
+            <div class="zis-card-body">
+              <p class="zis-card-cat">Cleanse</p>
+              <h3><button class="zis-card-title" type="button" data-quickview="ose-dudu-black-soap-bar">Ose Dudu Black Soap Bar</button></h3>
+              <p class="zis-card-rating" role="img" aria-label="Rated 4.8 out of 5 from 631 reviews"><span aria-hidden="true">★★★★★</span> 4.8 (631)</p>
+              <p class="zis-card-desc">Traditional ose dudu, hand-cut — deep cleanse that leaves skin calm, not stripped.</p>
+              <p class="zis-card-price">₦4,500</p>
+              <button class="zis-btn zis-btn-primary zis-btn-small zis-add-btn" type="button" data-add="ose-dudu-black-soap-bar">Shop Now</button>
+            </div>
+          </article>
+          <!-- Card 3 of 8 (static): Hibiscus Glow Toner -->
+          <article class="zis-card reveal" style="--i:2" data-id="hibiscus-glow-toner" data-category="Treat">
+            <div class="zis-card-media" style="--tint:#F9DDE3">
+              <span class="zis-card-tag zis-tag-moringa">New</span>
+              <button class="zis-wishlist-btn" type="button" data-wishlist="hibiscus-glow-toner" aria-pressed="false" aria-label="Add Hibiscus Glow Toner to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              <button class="zis-card-media-btn" type="button" data-quickview="hibiscus-glow-toner" aria-label="Quick view Hibiscus Glow Toner">
+                <img src="images/products/hibiscus-glow-toner.svg" alt="Illustrated pink spray bottle of Zi’s Glow Hibiscus Glow Toner made with zobo hibiscus" width="400" height="480" loading="lazy">
+              </button>
+              <div class="zis-card-ingredients" aria-hidden="true"><span>Key ingredients</span><ul><li>Hibiscus (Zobo)</li><li>Rose Water</li><li>Aloe Vera</li></ul></div>
+            </div>
+            <div class="zis-card-body">
+              <p class="zis-card-cat">Treat</p>
+              <h3><button class="zis-card-title" type="button" data-quickview="hibiscus-glow-toner">Hibiscus Glow Toner</button></h3>
+              <p class="zis-card-rating" role="img" aria-label="Rated 4.9 out of 5 from 518 reviews"><span aria-hidden="true">★★★★★</span> 4.9 (518)</p>
+              <p class="zis-card-desc">A zobo-bright mist that tones, lightly exfoliates and wakes up dull skin.</p>
+              <p class="zis-card-price">₦9,800</p>
+              <button class="zis-btn zis-btn-primary zis-btn-small zis-add-btn" type="button" data-add="hibiscus-glow-toner">Shop Now</button>
+            </div>
+          </article>
+          <!-- Card 4 of 8 (static): Baobab Radiance Face Oil -->
+          <article class="zis-card reveal" style="--i:3" data-id="baobab-radiance-face-oil" data-category="Treat">
+            <div class="zis-card-media" style="--tint:#F9EBC9">
+              <span class="zis-card-tag zis-tag-honey">Bestseller</span>
+              <button class="zis-wishlist-btn" type="button" data-wishlist="baobab-radiance-face-oil" aria-pressed="false" aria-label="Add Baobab Radiance Face Oil to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+              <button class="zis-card-media-btn" type="button" data-quickview="baobab-radiance-face-oil" aria-label="Quick view Baobab Radiance Face Oil">
+                <img src="images/products/baobab-radiance-face-oil.svg" alt="Illustrated amber dropper bottle of Zi’s Glow Baobab Radiance Face Oil" width="400" height="480" loading="lazy">
+              </button>
+              <div class="zis-card-ingredients" aria-hidden="true"><span>Key ingredients</span><ul><li>Baobab Oil</li><li>Turmeric</li><li>Moringa Oil</li></ul></div>
+            </div>
+            <div class="zis-card-body">
+              <p class="zis-card-cat">Treat</p>
+              <h3><button class="zis-card-title" type="button" data-quickview="baobab-radiance-face-oil">Baobab Radiance Face Oil</button></h3>
+              <p class="zis-card-rating" role="img" aria-label="Rated 5.0 out of 5 from 704 reviews"><span aria-hidden="true">★★★★★</span> 5.0 (704)</p>
+              <p class="zis-card-desc">Liquid sunshine — baobab oil for the lit-from-within, glass-skin glow.</p>
+              <p class="zis-card-price">₦15,000</p>
+              <button class="zis-btn zis-btn-primary zis-btn-small zis-add-btn" type="button" data-add="baobab-radiance-face-oil">Shop Now</button>
+            </div>
+          </article>
+        </div>
+        <p class="zis-shop-note reveal">✦ Small-batch Fridays · Pay on delivery in Lagos · Free delivery over ₦30,000</p>
+      </div>
+    </section>
+
     <!-- ===== MORE SECTIONS (added in later phases) ===== -->
     <p style="padding:3rem 1.5rem;text-align:center">More coming in the next phase…</p>
   </main>
+
+  <!-- ===== SEARCH MODAL (Bootstrap) — live product search ===== -->
+  <div class="modal fade" id="zis-search-modal" tabindex="-1" aria-labelledby="zis-search-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-top modal-dialog-centered">
+      <div class="modal-content zis-modal-card">
+        <div class="modal-header zis-modal-head">
+          <h2 class="modal-title zis-modal-title" id="zis-search-title">Search Zi’s Glow</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close search"></button>
+        </div>
+        <div class="modal-body">
+          <label class="zis-field-label" for="zis-search-input">What is your skin asking for?</label>
+          <input class="zis-search-input" type="search" id="zis-search-input" placeholder="Try “shea”, “hibiscus” or “lip”…" autocomplete="off">
+          <div class="zis-search-results" id="zis-search-results" role="list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUICK VIEW MODAL (Bootstrap) ===== -->
+  <div class="modal fade" id="zis-quickview-modal" tabindex="-1" aria-labelledby="zis-qv-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content zis-modal-card">
+        <div class="modal-header zis-modal-head">
+          <p class="zis-eyebrow" id="zis-qv-cat">Treat</p>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close quick view"></button>
+        </div>
+        <div class="modal-body">
+          <div class="zis-qv-grid">
+            <div class="zis-qv-media" id="zis-qv-media">
+              <img id="zis-qv-img" src="images/products/shea-cloud-body-butter.svg" alt="" width="400" height="480">
+            </div>
+            <div>
+              <h2 class="zis-qv-title" id="zis-qv-title">Product</h2>
+              <p class="zis-card-rating" id="zis-qv-rating"></p>
+              <p id="zis-qv-desc"></p>
+              <p class="zis-qv-price" id="zis-qv-price">₦0</p>
+              <fieldset class="zis-qv-fieldset">
+                <legend>Size</legend>
+                <div class="zis-size-pills" id="zis-qv-sizes"></div>
+              </fieldset>
+              <div class="zis-qv-buyrow">
+                <div class="zis-qty-stepper" aria-label="Quantity">
+                  <button type="button" id="zis-qv-minus" aria-label="Decrease quantity">−</button>
+                  <output id="zis-qv-qty" aria-live="polite">1</output>
+                  <button type="button" id="zis-qv-plus" aria-label="Increase quantity">+</button>
+                </div>
+                <button class="zis-btn zis-btn-primary" type="button" id="zis-qv-add">Add to bag</button>
+              </div>
+              <h3 class="zis-qv-sub">Key ingredients</h3>
+              <ul class="zis-qv-badges" id="zis-qv-ingredients"></ul>
+              <h3 class="zis-qv-sub">How to use</h3>
+              <p id="zis-qv-howto"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 05.12 BAG OFFCANVAS (Bootstrap, from the right) ===== -->
+  <div class="offcanvas offcanvas-end zis-bag" tabindex="-1" id="zis-bag-offcanvas" aria-labelledby="zis-bag-title">
+    <div class="offcanvas-header zis-bag-head">
+      <h2 class="offcanvas-title zis-bag-title" id="zis-bag-title">Your Bag <span class="zis-bag-title-count" id="zis-bag-title-count">(0)</span></h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close bag"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="zis-bag-empty" id="zis-bag-empty">
+        <p class="zis-bag-empty-icon" aria-hidden="true">✦</p>
+        <p><strong>Your bag is empty.</strong><br>Your glow is waiting.</p>
+        <button class="zis-btn zis-btn-primary zis-btn-small" type="button" id="zis-bag-start">Start shopping</button>
+      </div>
+      <div id="zis-bag-content" hidden>
+        <ul class="zis-bag-list" id="zis-bag-list"></ul>
+        <div class="zis-delivery-progress">
+          <p id="zis-delivery-text">Free Lagos delivery progress</p>
+          <div class="progress zis-progress" role="progressbar" aria-label="Progress towards free Lagos delivery" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="0" id="zis-delivery-bar-wrap">
+            <div class="progress-bar zis-progress-bar" id="zis-delivery-bar" style="width:0%"></div>
+          </div>
+        </div>
+        <p class="zis-bag-subtotal"><span>Subtotal</span><strong id="zis-bag-subtotal">₦0</strong></p>
+        <p class="zis-bag-note">Delivery calculated at checkout · Pay on delivery available in Lagos</p>
+        <button class="zis-btn zis-btn-primary zis-bag-checkout" type="button" id="zis-bag-checkout">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOASTS (Bootstrap) — message stack, bottom-right ===== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3 zis-toast-stack" id="zis-toast-stack" aria-live="polite"></div>
   <!-- Bootstrap 5.3 JS bundle (interactive components only) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/products.js"></script>
