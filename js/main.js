@@ -100,7 +100,9 @@ const zisProducts = window.ZIS_PRODUCTS || [];
 const zisById = new Map(zisProducts.map((p) => [p.id, p]));
 const zisFreeDelivery = 30000;
 
-/* Build one product card (same structure as the static HTML cards). */
+/* Build one product card (same structure as the static HTML cards).
+   Product SVGs are tiny (~2KB), so they load eagerly — no lazy-loading,
+   which keeps every card illustrated immediately, even below the fold. */
 function zisCardHTML(p, i) {
   const tag = p.tag ? `<span class="zis-card-tag zis-tag-${p.tag.tone}">${p.tag.text}</span>` : '';
   const old = p.oldPrice ? `<span class="zis-card-oldprice">${zisFmt(p.oldPrice)}</span>` : '';
@@ -110,7 +112,7 @@ function zisCardHTML(p, i) {
     <button class="zis-wishlist-btn" type="button" data-wishlist="${p.id}" aria-pressed="false" aria-label="Add ${p.name} to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
     <div class="zis-card-media" style="--tint:${p.tint}">
       <button class="zis-card-media-btn" type="button" data-quickview="${p.id}" aria-label="Quick view ${p.name}">
-        <img src="${p.image}" alt="${p.alt}" width="400" height="480" loading="lazy">
+        <img src="${p.image}" alt="${p.alt}" width="400" height="480">
       </button>
       <div class="zis-card-ingredients" aria-hidden="true"><span>Key ingredients</span><ul>${p.ingredients.slice(0, 3).map((x) => `<li>${x}</li>`).join('')}</ul></div>
     </div>
@@ -526,7 +528,7 @@ function zisShowQuizResult() {
     <h3 class="zis-quiz-q">Your ${zisQuizState.time}-minute glow routine</h3>
     <p class="zis-quiz-sub">For ${zisQuizState.skin} skin with ${zisQuizState.concern.replace('-', ' ')} on the menu: cleanse, treat, then moisturise — in that order, every time.</p>
     <div class="zis-quiz-products">
-      ${ids.map((id) => { const p = zisById.get(id); return p ? `<div class="zis-quiz-product"><img src="${p.image}" alt="${p.alt}" width="110" height="132" loading="lazy"><h4>${p.name}</h4><p>${p.description}</p><strong>${zisFmt(p.price)}</strong></div>` : ''; }).join('')}
+      ${ids.map((id) => { const p = zisById.get(id); return p ? `<div class="zis-quiz-product"><img src="${p.image}" alt="${p.alt}" width="110" height="132"><h4>${p.name}</h4><p>${p.description}</p><strong>${zisFmt(p.price)}</strong></div>` : ''; }).join('')}
     </div>
     <div class="zis-quiz-result-actions">
       <button type="button" class="zis-btn zis-btn-primary" id="zis-quiz-add-routine">Add routine to bag · ${zisFmt(total)}</button>

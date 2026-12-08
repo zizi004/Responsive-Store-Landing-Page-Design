@@ -1,3 +1,4 @@
+<!-- Zi’s Glow SVG illustration: hero.svg (flat packaging artwork, no raster images) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" role="img" aria-label="Illustrated Zi’s Glow products grouped together on a warm blob with leaves and drops"><title>Zi’s Glow hero products</title><desc>Jar, dropper bottle, spray and tin illustrated together</desc>
 <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient></defs>
 <path d="M360 55 C520 35 655 150 640 315 C625 485 500 600 340 585 C175 570 65 455 82 300 C98 145 205 75 360 55Z" fill="#EFE2D0"/>
