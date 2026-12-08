@@ -215,7 +215,7 @@ function zisRenderBag() {
 }
 
 /* Add an item; optionally morph the clicked button to “Added ✓”. */
-function zisAddToBag(id, qty = 1, sizeIndex = null, button = null) {
+function zisAddToBag(id, qty = 1, sizeIndex = null, button = null, options = {}) {
   const p = zisById.get(id);
   if (!p) return;
   const size = p.sizes[sizeIndex === null ? p.sizes.length - 1 : sizeIndex];
@@ -229,7 +229,7 @@ function zisAddToBag(id, qty = 1, sizeIndex = null, button = null) {
     void zisBagCountEl.offsetWidth;
     zisBagCountEl.classList.add('is-bounce');
   }
-  zisShowToast('Added to bag ✦', `${p.name} (${size.label}) × ${qty} — ${zisFmt(size.price * qty)}`);
+  if (!options.silent) zisShowToast('Added to bag ✦', `${p.name} (${size.label}) × ${qty} — ${zisFmt(size.price * qty)}`);
   if (button) {
     const original = button.innerHTML;
     button.classList.add('is-added');
@@ -407,3 +407,235 @@ document.getElementById('zis-search-modal')?.addEventListener('shown.bs.modal', 
 /* Initial shop state */
 zisRenderBag();
 zisRenderWishlist();
+
+/* ===== Ingredients: expand/collapse tiles (touch + keyboard; hover also opens in CSS) ===== */
+document.querySelectorAll('.zis-ing-toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const tile = btn.closest('.zis-ing-tile');
+    const open = tile.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
+
+/* ===== Skin quiz (localStorage: zis-glow-quiz) ===== */
+const zisQuizSteps = [
+  {
+    key: 'skin',
+    question: 'How does your skin usually feel by midday?',
+    sub: 'Be honest — your 4pm skin never lies.',
+    options: [
+      { value: 'dry', label: 'Dry', hint: 'Tight, sometimes flaky' },
+      { value: 'oily', label: 'Oily', hint: 'Shiny by midday' },
+      { value: 'combination', label: 'Combination', hint: 'Oily T-zone, normal cheeks' },
+      { value: 'sensitive', label: 'Sensitive', hint: 'Easily flushed or reactive' },
+    ],
+  },
+  {
+    key: 'concern',
+    question: 'What would you love to change most?',
+    sub: 'Pick the one that bothers you first.',
+    options: [
+      { value: 'dullness', label: 'Dullness', hint: 'Bring back the glow' },
+      { value: 'dark-spots', label: 'Dark spots', hint: 'More even tone' },
+      { value: 'breakouts', label: 'Breakouts', hint: 'Calmer, clearer skin' },
+      { value: 'dryness', label: 'Dryness', hint: 'Deep, lasting moisture' },
+    ],
+  },
+  {
+    key: 'time',
+    question: 'How much time will you truly give it?',
+    sub: 'Routines only work if they fit your real life.',
+    options: [
+      { value: '2', label: '2 minutes', hint: 'Morning rush approved' },
+      { value: '5', label: '5 minutes', hint: 'A calm little ritual' },
+      { value: '10', label: '10 minutes', hint: 'Full self-care, farmer’s tan… we mean glow' },
+    ],
+  },
+];
+let zisQuizState = { step: 0, skin: null, concern: null, time: null };
+
+/* Recommendation logic: cleanse → treat → moisturise, explained by answers. */
+function zisRecommendRoutine(answers) {
+  const { skin, concern, time } = answers;
+  const cleanser = (skin === 'oily' && concern === 'breakouts') || (skin === 'combination' && concern === 'breakouts')
+    ? 'ose-dudu-black-soap-bar'
+    : 'turmeric-brightening-cleanser';
+  const treat = (concern === 'dryness' || concern === 'dullness' || skin === 'sensitive')
+    ? 'baobab-radiance-face-oil'
+    : 'hibiscus-glow-toner';
+  const moisturise = time === '2' ? 'shea-cloud-body-butter' : 'moringa-night-cream';
+  return [cleanser, treat, moisturise];
+}
+function zisRoutineNames(ids) {
+  return ids.map((id) => zisById.get(id)?.name).filter(Boolean).join(' → ');
+}
+function zisRenderQuizStep() {
+  const body = document.getElementById('zis-quiz-body');
+  const result = document.getElementById('zis-quiz-result');
+  const label = document.getElementById('zis-quiz-step-label');
+  const bar = document.getElementById('zis-quiz-progress-bar');
+  const wrap = document.getElementById('zis-quiz-progress-wrap');
+  if (!body) return;
+  result.hidden = true;
+  body.hidden = false;
+  const step = zisQuizSteps[zisQuizState.step];
+  const pct = Math.round((zisQuizState.step / zisQuizSteps.length) * 100);
+  label.textContent = `Step ${zisQuizState.step + 1} of ${zisQuizSteps.length}`;
+  bar.style.width = `${pct}%`;
+  wrap.setAttribute('aria-valuenow', String(pct));
+  body.innerHTML = `
+    <h3 class="zis-quiz-q" id="zis-quiz-q">${step.question}</h3>
+    <p class="zis-quiz-sub">${step.sub}</p>
+    <div class="zis-quiz-options" role="group" aria-labelledby="zis-quiz-q">
+      ${step.options.map((o) => `<button type="button" class="zis-quiz-option" data-quiz-value="${o.value}"><strong>${o.label}</strong><small>${o.hint}</small></button>`).join('')}
+    </div>
+    ${zisQuizState.step > 0 ? '<button type="button" class="zis-quiz-back" id="zis-quiz-back">← Back</button>' : ''}`;
+  body.querySelectorAll('[data-quiz-value]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      zisQuizState[step.key] = btn.dataset.quizValue;
+      if (zisQuizState.step < zisQuizSteps.length - 1) {
+        zisQuizState.step += 1;
+        zisRenderQuizStep();
+      } else {
+        zisShowQuizResult();
+      }
+    });
+  });
+  document.getElementById('zis-quiz-back')?.addEventListener('click', () => {
+    zisQuizState.step -= 1;
+    zisRenderQuizStep();
+  });
+  body.querySelector('.zis-quiz-option')?.focus({ preventScroll: true });
+}
+function zisShowQuizResult() {
+  const ids = zisRecommendRoutine(zisQuizState);
+  const saved = { skin: zisQuizState.skin, concern: zisQuizState.concern, time: zisQuizState.time, products: ids, savedAt: new Date().toISOString() };
+  zisStorage.set('zis-glow-quiz', saved);
+  const body = document.getElementById('zis-quiz-body');
+  const result = document.getElementById('zis-quiz-result');
+  const label = document.getElementById('zis-quiz-step-label');
+  const bar = document.getElementById('zis-quiz-progress-bar');
+  const wrap = document.getElementById('zis-quiz-progress-wrap');
+  label.textContent = 'Your routine ✦';
+  bar.style.width = '100%';
+  wrap.setAttribute('aria-valuenow', '100');
+  body.hidden = true;
+  result.hidden = false;
+  const total = ids.reduce((sum, id) => sum + (zisById.get(id)?.price || 0), 0);
+  result.innerHTML = `
+    <h3 class="zis-quiz-q">Your ${zisQuizState.time}-minute glow routine</h3>
+    <p class="zis-quiz-sub">For ${zisQuizState.skin} skin with ${zisQuizState.concern.replace('-', ' ')} on the menu: cleanse, treat, then moisturise — in that order, every time.</p>
+    <div class="zis-quiz-products">
+      ${ids.map((id) => { const p = zisById.get(id); return p ? `<div class="zis-quiz-product"><img src="${p.image}" alt="${p.alt}" width="110" height="132" loading="lazy"><h4>${p.name}</h4><p>${p.description}</p><strong>${zisFmt(p.price)}</strong></div>` : ''; }).join('')}
+    </div>
+    <div class="zis-quiz-result-actions">
+      <button type="button" class="zis-btn zis-btn-primary" id="zis-quiz-add-routine">Add routine to bag · ${zisFmt(total)}</button>
+      <button type="button" class="zis-btn zis-btn-outline" id="zis-quiz-retake">Retake quiz</button>
+    </div>`;
+  document.getElementById('zis-quiz-add-routine')?.addEventListener('click', () => zisAddRoutine(ids));
+  document.getElementById('zis-quiz-retake')?.addEventListener('click', zisRestartQuiz);
+  zisShowQuizReminder(saved, false);
+}
+function zisAddRoutine(ids) {
+  ids.forEach((id) => zisAddToBag(id, 1, null, null, { silent: true }));
+  const total = ids.reduce((sum, id) => sum + (zisById.get(id)?.price || 0), 0);
+  zisShowToast('Routine added ✦', `Your 3-step routine (${zisFmt(total)}) is in your bag.`);
+}
+function zisRestartQuiz() {
+  zisQuizState = { step: 0, skin: null, concern: null, time: null };
+  zisRenderQuizStep();
+  document.getElementById('quiz')?.scrollIntoView({ behavior: zisReduceMotion ? 'auto' : 'smooth' });
+}
+/* Returning-visitor reminder from localStorage. */
+function zisShowQuizReminder(saved, scrollButtonWorks = true) {
+  const box = document.getElementById('zis-quiz-reminder');
+  const text = document.getElementById('zis-quiz-reminder-text');
+  if (!box || !text || !saved?.products?.length) return;
+  box.hidden = false;
+  text.textContent = `${zisRoutineNames(saved.products)} — for ${saved.skin} skin, targeting ${String(saved.concern).replace('-', ' ')}.`;
+  const addBtn = document.getElementById('zis-quiz-reminder-add');
+  const retakeBtn = document.getElementById('zis-quiz-reminder-retake');
+  if (addBtn) addBtn.onclick = () => zisAddRoutine(saved.products);
+  if (retakeBtn) retakeBtn.onclick = () => { zisRestartQuiz(); };
+  void scrollButtonWorks;
+}
+zisRenderQuizStep();
+zisShowQuizReminder(zisStorage.get('zis-glow-quiz', null));
+
+/* ===== Story counters: count up when scrolled into view ===== */
+function zisAnimateCounter(el) {
+  const target = Number(el.dataset.count || 0);
+  const suffix = el.dataset.suffix || '';
+  if (zisReduceMotion) { el.textContent = `${target.toLocaleString('en-NG')}${suffix}`; return; }
+  const start = performance.now();
+  const duration = 1500;
+  function tick(now) {
+    const p = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = `${Math.round(target * eased).toLocaleString('en-NG')}${suffix}`;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const zisCounterObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) { zisAnimateCounter(entry.target); zisCounterObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.zis-counter').forEach((el) => zisCounterObserver.observe(el));
+
+/* ===== Reviews carousel: no auto-advance under reduced motion ===== */
+(function zisInitReviews() {
+  const el = document.getElementById('zis-reviews-carousel');
+  if (!el || !window.bootstrap) return;
+  if (zisReduceMotion) {
+    el.removeAttribute('data-bs-ride');
+    window.bootstrap.Carousel.getOrCreateInstance(el, { interval: false, ride: false });
+  }
+})();
+
+/* ===== Newsletter validation + welcome code ===== */
+(function zisInitNewsletter() {
+  const form = document.getElementById('zis-newsletter-form');
+  if (!form) return;
+  const email = document.getElementById('zis-newsletter-email');
+  const consent = document.getElementById('zis-consent');
+  const emailError = document.getElementById('zis-email-error');
+  const consentError = document.getElementById('zis-consent-error');
+  const success = document.getElementById('zis-newsletter-success');
+  function setError(input, errorEl, message) {
+    if (message) { errorEl.textContent = message; errorEl.hidden = false; input.setAttribute('aria-invalid', 'true'); }
+    else { errorEl.textContent = ''; errorEl.hidden = true; input.removeAttribute('aria-invalid'); }
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    let firstBad = null;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+    setError(email, emailError, emailOk ? '' : 'Please enter a valid email — e.g. you@example.com.');
+    if (!emailOk) firstBad = email;
+    setError(consent, consentError, consent.checked ? '' : 'Please tick the box so we can send your welcome code.');
+    if (!consent.checked && !firstBad) firstBad = consent;
+    if (firstBad) { firstBad.focus(); return; }
+    success.hidden = false;
+    zisShowToast('Welcome to the Glow List ✦', 'Your first-glow code is ZIGLOW10 — 10% off, just for you.');
+    form.reset();
+  });
+  email.addEventListener('input', () => setError(email, emailError, ''));
+  consent.addEventListener('change', () => setError(consent, consentError, ''));
+})();
+
+/* ===== Footer year, back-to-top, Bootstrap tooltips ===== */
+const zisYearEl = document.getElementById('zis-year');
+if (zisYearEl) zisYearEl.textContent = String(new Date().getFullYear());
+const zisBackTop = document.getElementById('zis-back-top');
+function zisOnScrollBackTop() {
+  if (zisBackTop) zisBackTop.classList.toggle('is-visible', window.scrollY > 700);
+}
+window.addEventListener('scroll', zisOnScrollBackTop, { passive: true });
+zisOnScrollBackTop();
+zisBackTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: zisReduceMotion ? 'auto' : 'smooth' }));
+if (window.bootstrap && window.bootstrap.Tooltip) {
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+    new window.bootstrap.Tooltip(el, { trigger: 'hover focus' });
+  });
+}

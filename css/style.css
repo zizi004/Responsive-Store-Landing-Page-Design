@@ -1442,6 +1442,946 @@ body.zis-menu-open .zis-mobile-list li {
   filter: invert(1);
 }
 
+/* ===== 10. INGREDIENTS (asymmetric editorial grid) ===== */
+.zis-ingredients {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--shea);
+}
+
+/* Desktop asymmetry via grid-template-areas: shea wide, baobab tall, turmeric wide */
+.zis-ing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "shea shea soap"
+    "baobab hibiscus moringa"
+    "baobab turmeric turmeric";
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-top: 2.6rem;
+}
+
+.zis-ing-shea { grid-area: shea; }
+.zis-ing-soap { grid-area: soap; }
+.zis-ing-baobab { grid-area: baobab; }
+.zis-ing-hibiscus { grid-area: hibiscus; }
+.zis-ing-moringa { grid-area: moringa; }
+.zis-ing-turmeric { grid-area: turmeric; }
+
+.zis-ing-tile {
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(1.3rem, 2.5vw, 2rem);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.zis-ing-tile:hover {
+  transform: translateY(-5px) rotate(-0.4deg);
+  box-shadow: var(--shadow-soft);
+}
+
+.zis-ing-tile h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 600;
+  margin: 0.8rem 0 0.25rem;
+}
+
+.zis-ing-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--shea-deep);
+}
+
+.zis-ing-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.zis-ing-origin {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.zis-ing-tile p {
+  color: var(--ink-soft);
+  margin-bottom: 0.6rem;
+}
+
+.zis-ing-toggle {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0.3rem 0;
+  font: inherit;
+  font-weight: 800;
+  color: var(--hibiscus);
+  cursor: pointer;
+}
+
+/* Expandable detail: animates grid-template-rows 0fr → 1fr (modern trick, no JS height math) */
+.zis-ing-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zis-ing-more > div {
+  overflow: hidden;
+}
+
+.zis-ing-tile:hover .zis-ing-more,
+.zis-ing-tile:focus-within .zis-ing-more,
+.zis-ing-tile.is-open .zis-ing-more {
+  grid-template-rows: 1fr;
+}
+
+.zis-ing-more a {
+  font-weight: 800;
+  color: var(--hibiscus);
+}
+
+/* ===== 11. SKIN QUIZ ===== */
+.zis-quiz-section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background:
+    radial-gradient(closest-side at 90% 0%, rgba(217, 164, 65, 0.25), transparent 70%),
+    var(--shea-deep);
+}
+
+.zis-quiz-card {
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  box-shadow: var(--shadow-soft);
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  max-width: 860px;
+  margin-top: 2.2rem;
+}
+
+.zis-quiz-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--cocoa);
+  color: var(--shea);
+  border-radius: 24px;
+  padding: 1.3rem 1.6rem;
+  margin-top: 2rem;
+  max-width: 860px;
+}
+
+.zis-quiz-reminder[hidden] {
+  display: none;
+}
+
+.zis-quiz-reminder h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.35rem;
+}
+
+.zis-quiz-reminder p {
+  margin: 0;
+  color: rgba(247, 239, 228, 0.8);
+}
+
+.zis-quiz-reminder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.zis-quiz-reminder .zis-btn-outline {
+  border-color: var(--shea);
+  color: var(--shea);
+}
+
+.zis-quiz-reminder .zis-btn-outline:hover {
+  background: var(--shea);
+  color: var(--cocoa);
+}
+
+.zis-quiz-progress-row {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 1.6rem;
+}
+
+.zis-quiz-step-label {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.zis-quiz-q {
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.zis-quiz-sub {
+  color: var(--ink-soft);
+  margin-bottom: 1.4rem;
+}
+
+.zis-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+.zis-quiz-option {
+  min-height: 76px;
+  text-align: left;
+  border: 2px solid var(--line);
+  background: var(--shea);
+  border-radius: 20px;
+  padding: 1rem 1.2rem;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--transition), transform var(--transition), background var(--transition);
+}
+
+.zis-quiz-option:hover,
+.zis-quiz-option:focus-visible {
+  border-color: var(--honey);
+  transform: translateY(-2px);
+  background: var(--shea-deep);
+}
+
+.zis-quiz-option strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.zis-quiz-option small {
+  color: var(--ink-soft);
+}
+
+.zis-quiz-back {
+  margin-top: 1.3rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0.4rem 0;
+}
+
+.zis-quiz-back:hover {
+  color: var(--hibiscus);
+}
+
+.zis-quiz-products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-block: 1.4rem;
+}
+
+.zis-quiz-product {
+  background: var(--shea);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.zis-quiz-product img {
+  width: 110px;
+  margin-inline: auto;
+}
+
+.zis-quiz-product h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  margin: 0.6rem 0 0.25rem;
+}
+
+.zis-quiz-product p {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.zis-quiz-product strong {
+  color: var(--hibiscus);
+}
+
+.zis-quiz-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+/* ===== 12. OUR STORY ===== */
+.zis-story {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--shea);
+  overflow: hidden;
+}
+
+.zis-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.zis-story-art {
+  border-radius: 36px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  background: #F6C98B;
+}
+
+.zis-story-art svg {
+  width: 100%;
+}
+
+.zis-story-art-caption {
+  margin: 0;
+  padding: 0.9rem 1.3rem;
+  background: var(--cocoa);
+  color: var(--shea);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.zis-story-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  color: var(--hibiscus);
+  margin-block: 1.4rem;
+}
+
+.zis-story-quote span {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+}
+
+.zis-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  border-top: 2px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.zis-stat {
+  margin: 0;
+}
+
+.zis-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  color: var(--cocoa);
+  line-height: 1;
+}
+
+.zis-stat span:last-child {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+/* ===== 13. REVIEWS (Bootstrap carousel, Zi’s Glow skin) ===== */
+.zis-reviews {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--shea-deep);
+}
+
+.zis-reviews-carousel {
+  max-width: 880px;
+  margin: 2.4rem auto 0;
+}
+
+.zis-review-card {
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.4rem) clamp(1.4rem, 6vw, 4.5rem) clamp(2.6rem, 5vw, 3.4rem);
+  margin: 0;
+}
+
+.zis-review-card blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.45;
+  margin: 0.8rem auto 1.6rem;
+  max-width: 38rem;
+}
+
+.zis-review-card figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  text-align: left;
+}
+
+.zis-review-card figcaption small {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.zis-review-stars {
+  color: var(--honey);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  margin: 0;
+}
+
+.zis-avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--hibiscus);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.carousel-item:nth-child(2) .zis-avatar { background: var(--clay); }
+.carousel-item:nth-child(3) .zis-avatar { background: var(--moringa-deep); }
+.carousel-item:nth-child(4) .zis-avatar { background: var(--honey); color: var(--cocoa); }
+
+.zis-review-indicators {
+  position: static;
+  margin-top: 1.2rem;
+}
+
+.zis-review-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  opacity: 0.35;
+  border: 0;
+}
+
+.zis-review-indicators .active {
+  opacity: 1;
+  background: var(--hibiscus);
+  transform: scale(1.25);
+}
+
+.zis-review-control {
+  width: 52px;
+  height: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  bottom: auto;
+  background: var(--cocoa);
+  border-radius: 50%;
+  opacity: 1;
+  margin-inline: 0.4rem;
+}
+
+.zis-review-control:hover {
+  background: var(--hibiscus);
+  opacity: 1;
+}
+
+/* ===== 14. FAQ (Bootstrap accordion, Zi’s Glow skin) ===== */
+.zis-faq {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+  background: var(--shea);
+}
+
+.zis-faq-wrap {
+  max-width: 900px;
+}
+
+.zis-accordion {
+  margin-top: 2.2rem;
+}
+
+.zis-accordion .accordion-item {
+  background: var(--cream-card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+
+.zis-accordion .accordion-button {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--cocoa);
+  background: var(--cream-card);
+  padding: 1.2rem 1.4rem;
+  min-height: 56px;
+  box-shadow: none !important;
+}
+
+.zis-accordion .accordion-button:not(.collapsed) {
+  background: var(--shea-deep);
+  color: var(--hibiscus);
+}
+
+.zis-accordion .accordion-body {
+  color: var(--ink-soft);
+  padding: 1.1rem 1.4rem 1.4rem;
+}
+
+/* ===== 15. NEWSLETTER / CONTACT (dark cocoa band) ===== */
+.zis-contact {
+  background: var(--cocoa);
+  color: var(--shea);
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.zis-contact::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  top: -160px;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+  background: radial-gradient(circle, rgba(217, 164, 65, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.zis-contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.zis-contact-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.zis-contact-title em {
+  font-style: italic;
+}
+
+.zis-contact-lede {
+  color: rgba(247, 239, 228, 0.82);
+  max-width: 32rem;
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+}
+
+.zis-newsletter-form {
+  margin-top: 1.8rem;
+}
+
+.zis-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+/* Pill input with honey focus ring */
+.zis-pill-input {
+  flex: 1 1 260px;
+  min-height: 52px;
+  border-radius: 999px;
+  border: 2px solid rgba(247, 239, 228, 0.35);
+  background: rgba(247, 239, 228, 0.08);
+  color: var(--shea);
+  padding: 0.85rem 1.5rem;
+  font: inherit;
+}
+
+.zis-pill-input::placeholder {
+  color: rgba(247, 239, 228, 0.55);
+}
+
+.zis-pill-input:focus {
+  border-color: var(--honey);
+  outline: 3px solid rgba(217, 164, 65, 0.5);
+  outline-offset: 2px;
+  background: rgba(247, 239, 228, 0.14);
+}
+
+.zis-pill-input[aria-invalid="true"] {
+  border-color: #FF9E9E;
+}
+
+/* Custom checkbox: visually-hidden real input + styled box (checked = honey ✦) */
+.zis-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  max-width: 34rem;
+  cursor: pointer;
+}
+
+.zis-consent input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.zis-consent-box {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  border-radius: 8px;
+  border: 2px solid rgba(247, 239, 228, 0.6);
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  color: var(--cocoa);
+  font-weight: 900;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.zis-consent input:checked + .zis-consent-box {
+  background: var(--honey);
+  border-color: var(--honey);
+}
+
+.zis-consent input:checked + .zis-consent-box::after {
+  content: "✦";
+}
+
+.zis-consent input:focus-visible + .zis-consent-box {
+  outline: 3px solid var(--honey);
+  outline-offset: 3px;
+}
+
+.zis-consent label {
+  cursor: pointer;
+  color: rgba(247, 239, 228, 0.85);
+  font-size: 0.95rem;
+}
+
+.zis-field-error {
+  color: #FFC4C4;
+  font-weight: 700;
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+}
+
+.zis-newsletter-success {
+  margin-top: 1.1rem;
+  background: rgba(127, 143, 106, 0.35);
+  border: 1px solid var(--moringa);
+  border-radius: 16px;
+  padding: 0.9rem 1.2rem;
+  font-weight: 700;
+}
+
+.zis-contact-card {
+  background: rgba(247, 239, 228, 0.07);
+  border: 1px solid rgba(247, 239, 228, 0.2);
+  border-radius: 28px;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.zis-contact-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.zis-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.zis-contact-list li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.zis-contact-list .bi {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--honey);
+  color: var(--cocoa);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.15rem;
+}
+
+.zis-contact-list strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--honey);
+}
+
+.zis-contact-list a {
+  color: var(--shea);
+  font-weight: 700;
+}
+
+.zis-contact-list a:hover {
+  color: var(--honey);
+}
+
+.zis-contact-list small {
+  color: rgba(247, 239, 228, 0.6);
+}
+
+.zis-contact-note {
+  margin: 1.2rem 0 0;
+  color: rgba(247, 239, 228, 0.75);
+  font-style: italic;
+  font-family: var(--font-display);
+}
+
+/* ===== 16. FOOTER / BACK-TO-TOP ===== */
+.zis-footer {
+  background: #241208;
+  color: rgba(247, 239, 228, 0.85);
+  padding-block: clamp(2.8rem, 6vw, 4.5rem) 1.6rem;
+}
+
+.zis-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 1.2fr;
+  gap: clamp(1.6rem, 4vw, 3rem);
+}
+
+.zis-footer .zis-logo-text {
+  color: var(--shea);
+}
+
+.zis-footer-brand p {
+  margin-top: 1rem;
+  max-width: 22rem;
+  color: rgba(247, 239, 228, 0.7);
+}
+
+.zis-social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.2rem;
+}
+
+.zis-social-row a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 239, 228, 0.35);
+  color: var(--shea);
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.2rem;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.zis-social-row a:hover,
+.zis-social-row a:focus-visible {
+  background: var(--honey);
+  color: var(--cocoa);
+  transform: translateY(-3px);
+}
+
+/* Footer <details> columns: heading on desktop, collapsible summary on mobile */
+.zis-footer-col summary {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--shea);
+  list-style: none;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.zis-footer-col summary::-webkit-details-marker {
+  display: none;
+}
+
+.zis-footer-col summary::after {
+  content: "−";
+  margin-left: auto;
+  color: var(--honey);
+  font-family: var(--font-body);
+}
+
+.zis-footer-col:not([open]) summary::after {
+  content: "+";
+}
+
+.zis-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.zis-footer-col ul a {
+  color: rgba(247, 239, 228, 0.75);
+  text-decoration: none;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+}
+
+.zis-footer-col ul a:hover {
+  color: var(--honey);
+  font-style: italic;
+}
+
+.zis-footer-contact h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--shea);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.zis-footer-contact a {
+  color: var(--honey);
+  font-weight: 700;
+}
+
+.zis-payment-row {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.5rem !important;
+  margin-top: 1.1rem !important;
+}
+
+.zis-payment-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(247, 239, 228, 0.3);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--shea);
+}
+
+/* Mastercard-ish overlapping circles (pure CSS) */
+.zis-mc {
+  position: relative;
+  width: 26px;
+  height: 16px;
+  display: inline-block;
+}
+
+.zis-mc span {
+  position: absolute;
+  top: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.zis-mc span:first-child {
+  left: 2px;
+  background: var(--hibiscus);
+}
+
+.zis-mc span:last-child {
+  left: 10px;
+  background: var(--honey);
+  opacity: 0.85;
+}
+
+.zis-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  border-top: 1px solid rgba(247, 239, 228, 0.18);
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  font-size: 0.92rem;
+}
+
+.zis-footer-bottom p {
+  margin: 0;
+}
+
+.zis-back-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1200;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--hibiscus);
+  color: #fff;
+  font-size: 1.3rem;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition), background var(--transition);
+}
+
+.zis-back-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.zis-back-top:hover {
+  background: var(--cocoa);
+}
+
 /* ===== 99. RESPONSIVE — consolidated media-query block (grows per phase) ===== */
 /* max-width: 1024px (tablets / small laptops) — hero stacks a little earlier, nav tightens */
 @media (max-width: 1024px) {
@@ -1455,6 +2395,14 @@ body.zis-menu-open .zis-mobile-list li {
   }
 
   .zis-qv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zis-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zis-quiz-products {
     grid-template-columns: 1fr;
   }
 }
@@ -1490,6 +2438,29 @@ body.zis-menu-open .zis-mobile-list li {
   .zis-product-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Ingredients grid collapses to 2 columns (areas re-flowed) */
+  .zis-ing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "shea shea"
+      "soap baobab"
+      "hibiscus moringa"
+      "turmeric turmeric";
+  }
+
+  .zis-story-grid,
+  .zis-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zis-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .zis-review-control {
+    display: none;
+  }
 }
 
 /* max-width: 480px (small phones) */
@@ -1514,6 +2485,33 @@ body.zis-menu-open .zis-mobile-list li {
 
   .zis-card-media {
     aspect-ratio: 4 / 3.6;
+  }
+
+  /* Small phones: single-column stacks everywhere */
+  .zis-ing-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "shea" "soap" "baobab" "hibiscus" "moringa" "turmeric";
+  }
+
+  .zis-quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .zis-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .zis-stat strong {
+    font-size: 1.55rem;
+  }
+
+  .zis-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zis-form-row .zis-btn {
+    width: 100%;
   }
 }
 
