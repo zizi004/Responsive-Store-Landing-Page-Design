@@ -24,6 +24,8 @@
   --hibiscus: #B23A48;
   --hibiscus-dark: #8E2B38;
   --clay: #C97B5A;
+  --clay-deep: #9A5638;
+  --honey-deep: #9A6714;
   --moringa: #7F8F6A;
   --moringa-deep: #4F6242;
   --ink-soft: #6E5A4C;
@@ -234,6 +236,7 @@ a {
 html.zis-screenshot .reveal {
   opacity: 1 !important;
   transform: none !important;
+  animation: none !important;
 }
 
 /* Progressively enhance reveals with scroll-driven animation where supported */
@@ -272,8 +275,10 @@ html.zis-screenshot .reveal {
   }
 
   .reveal {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
+    /* Kill the scroll-driven animation too — it would otherwise keep opacity at 0 pre-entry */
+    animation: none !important;
   }
 }
 
@@ -343,6 +348,7 @@ html.zis-screenshot .reveal {
   gap: 0.55rem;
   text-decoration: none;
   flex: none;
+  min-height: 44px;
 }
 
 .zis-logo-mark {
@@ -606,7 +612,7 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-stars {
-  color: var(--honey);
+  color: var(--honey-deep);
   letter-spacing: 0.12em;
   font-size: 1.05rem;
 }
@@ -807,6 +813,7 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-card {
+  position: relative;
   background: var(--cream-card);
   border-radius: 28px;
   border: 1px solid var(--line);
@@ -848,7 +855,7 @@ body.zis-menu-open .zis-mobile-list li {
   height: 100%;
   border: 0;
   background: transparent;
-  padding: 1.4rem 1.2rem 2.6rem;
+  padding: 1.2rem 1.1rem 1.8rem;
   cursor: pointer;
 }
 
@@ -907,11 +914,13 @@ body.zis-menu-open .zis-mobile-list li {
   padding: 0.15rem 0.6rem;
 }
 
+/* Tag/wishlist are positioned against the CARD (not the arch media) so the
+   arch's overflow:hidden never clips them — they sit like stickers on the corner. */
 .zis-card-tag {
   position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 3;
+  top: 1.55rem;
+  left: 1.55rem;
+  z-index: 4;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -926,7 +935,7 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-tag-moringa {
-  background: var(--moringa);
+  background: var(--moringa-deep);
   color: #fff;
 }
 
@@ -937,9 +946,9 @@ body.zis-menu-open .zis-mobile-list li {
 
 .zis-wishlist-btn {
   position: absolute;
-  top: 0.8rem;
-  right: 0.8rem;
-  z-index: 3;
+  top: 1.45rem;
+  right: 1.45rem;
+  z-index: 4;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -981,7 +990,7 @@ body.zis-menu-open .zis-mobile-list li {
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-deep);
 }
 
 .zis-card-body h3 {
@@ -1016,7 +1025,7 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-card-rating span[aria-hidden="true"] {
-  color: var(--honey);
+  color: var(--honey-deep);
   letter-spacing: 0.1em;
 }
 
@@ -1353,9 +1362,9 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-bag-controls button {
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
   border-radius: 50%;
   border: 2px solid var(--cocoa);
   background: transparent;
@@ -1374,7 +1383,9 @@ body.zis-menu-open .zis-mobile-list li {
   border: 0 !important;
   background: transparent !important;
   color: var(--hibiscus) !important;
-  width: auto !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px;
   font-size: 1.1rem;
 }
 
@@ -1472,7 +1483,22 @@ body.zis-menu-open .zis-mobile-list li {
   border: 1px solid var(--line);
   border-radius: 26px;
   padding: clamp(1.3rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
   transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Decorative art pinned to the bottom of the tall/wide mosaic tiles */
+.zis-ing-art {
+  margin-top: auto;
+  padding-top: 1rem;
+  opacity: 0.95;
+}
+
+.zis-ing-art svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .zis-ing-tile:hover {
@@ -1506,7 +1532,7 @@ body.zis-menu-open .zis-mobile-list li {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-deep);
 }
 
 .zis-ing-tile p {
@@ -1545,6 +1571,9 @@ body.zis-menu-open .zis-mobile-list li {
 .zis-ing-more a {
   font-weight: 800;
   color: var(--hibiscus);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 /* ===== 11. SKIN QUIZ ===== */
@@ -1621,7 +1650,7 @@ body.zis-menu-open .zis-mobile-list li {
   font-size: 0.85rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--clay);
+  color: var(--clay-deep);
 }
 
 .zis-quiz-q {
@@ -1853,7 +1882,7 @@ body.zis-menu-open .zis-mobile-list li {
 }
 
 .zis-review-stars {
-  color: var(--honey);
+  color: var(--honey-deep);
   font-size: 1.3rem;
   letter-spacing: 0.2em;
   margin: 0;
@@ -1881,19 +1910,35 @@ body.zis-menu-open .zis-mobile-list li {
   margin-top: 1.2rem;
 }
 
+/* 44px tap targets carrying a 12px dot (dot painted by ::after) */
 .zis-review-indicators [data-bs-target] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  position: relative;
+  margin-inline: 2px;
+  opacity: 1;
+}
+
+.zis-review-indicators [data-bs-target]::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
   width: 12px;
   height: 12px;
+  translate: -50% -50%;
   border-radius: 50%;
   background: var(--ink-soft);
   opacity: 0.35;
-  border: 0;
+  transition: transform var(--transition), background var(--transition), opacity var(--transition);
 }
 
-.zis-review-indicators .active {
+.zis-review-indicators .active::after {
   opacity: 1;
   background: var(--hibiscus);
-  transform: scale(1.25);
+  transform: scale(1.35);
 }
 
 .zis-review-control {
@@ -2158,6 +2203,9 @@ body.zis-menu-open .zis-mobile-list li {
 .zis-contact-list a {
   color: var(--shea);
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .zis-contact-list a:hover {
@@ -2266,7 +2314,7 @@ body.zis-menu-open .zis-mobile-list li {
   color: rgba(247, 239, 228, 0.75);
   text-decoration: none;
   display: inline-flex;
-  min-height: 36px;
+  min-height: 44px;
   align-items: center;
 }
 
@@ -2289,6 +2337,9 @@ body.zis-menu-open .zis-mobile-list li {
 .zis-footer-contact a {
   color: var(--honey);
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .zis-payment-row {
@@ -2459,7 +2510,13 @@ body.zis-menu-open .zis-mobile-list li {
   }
 
   .zis-review-control {
-    display: none;
+    width: 44px;
+    height: 44px;
+    margin-inline: 0.15rem;
+  }
+
+  .zis-review-card {
+    padding-inline: 3.2rem;
   }
 }
 

@@ -106,9 +106,9 @@ function zisCardHTML(p, i) {
   const old = p.oldPrice ? `<span class="zis-card-oldprice">${zisFmt(p.oldPrice)}</span>` : '';
   return `
   <article class="zis-card reveal" style="--i:${i % 4}" data-id="${p.id}" data-category="${p.category}">
+    ${tag}
+    <button class="zis-wishlist-btn" type="button" data-wishlist="${p.id}" aria-pressed="false" aria-label="Add ${p.name} to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
     <div class="zis-card-media" style="--tint:${p.tint}">
-      ${tag}
-      <button class="zis-wishlist-btn" type="button" data-wishlist="${p.id}" aria-pressed="false" aria-label="Add ${p.name} to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
       <button class="zis-card-media-btn" type="button" data-quickview="${p.id}" aria-label="Quick view ${p.name}">
         <img src="${p.image}" alt="${p.alt}" width="400" height="480" loading="lazy">
       </button>
@@ -505,7 +505,7 @@ function zisRenderQuizStep() {
     zisQuizState.step -= 1;
     zisRenderQuizStep();
   });
-  body.querySelector('.zis-quiz-option')?.focus({ preventScroll: true });
+  /* No auto-focus: the aria-live region announces the new step instead. */
 }
 function zisShowQuizResult() {
   const ids = zisRecommendRoutine(zisQuizState);
